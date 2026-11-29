@@ -34,14 +34,24 @@ FROM tb_candi AS t1
 LEFT JOIN tb_total_bens As t2 
 ON t1.SQ_CANDIDATO = t2.SQ_CANDIDATO
 
+),
+tb_group_uf AS ( 
+
+    SELECT
+        SG_PARTIDO,
+        NM_PARTIDO,
+        SG_UF,
+        AVG(CASE WHEN DS_GENERO = 'FEMININO' THEN 1 ELSE 0 END) AS txFemino,
+        SUM(CASE WHEN DS_GENERO = 'FEMININO' THEN 1 ELSE 0 END) AS totalFemino,
+        AVG(CASE WHEN DS_COR_RACA = 'PRETA' THEN 1 ELSE 0 END) AS txCorPreta,
+        AVG(CASE WHEN DS_COR_RACA <> 'BRANCA' THEN 1 ELSE 0 END) AS txCorNaoBranca,
+        SUM(CASE WHEN DS_COR_RACA = 'PRETA' THEN 1 ELSE 0 END) AS totalCorPreta,
+        SUM(CASE WHEN DS_COR_RACA <> 'BRANCA' THEN 1 ELSE 0 END) AS totalCorNaoBranca,
+        COUNT(*) AS TotalCandidaturas 
+
+
+    from tb_full_info as t1  
+
+    GROUP BY 1, 2, 3
+
 )
-
-SELECT
-    SG_PARTIDO,
-    NM_PARTIDO,
-    AVG(CASE WHEN DS_GENERO = 'FEMININO' THEN 1 ELSE 0 END) AS txFemino
-from tb_full_info as t1 
-
-GROUP BY 1,2
-
-ORDER BY txFemino ASC
