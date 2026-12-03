@@ -136,6 +136,7 @@ tb_all AS
         SUM(CASE WHEN SG_UF = 'RN' THEN txCorPreta  ELSE 0 END ) AS txCorPreta_RN,
         SUM(CASE WHEN SG_UF = 'RR' THEN txCorPreta  ELSE 0 END ) AS txCorPreta_RR,
         1.0 * SUM(totalCorPreta) / SUM(TotalCandidaturas) AS txCorPreta_BR,
+
  -- TAXA PERCENTUAL DE PESSOAS PRETAS/PARDAS POR ESTADO E PARTIDO. 
         SUM(CASE WHEN SG_UF = 'AC' THEN txCorPretaParda ELSE 0 END) AS txCorPretaParda_AC,
         SUM(CASE WHEN SG_UF = 'AL' THEN txCorPretaParda ELSE 0 END) AS txCorPretaParda_AL,
