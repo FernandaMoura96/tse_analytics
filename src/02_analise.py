@@ -28,6 +28,7 @@ df_plot = df[df["TotalCandidaturas"] > 10].copy()
 # Recalculando a média geral com base nos partidos válidos
 txCorRacaPreta = df_plot["TotalCorPreta"].sum() / df_plot["TotalCandidaturas"].sum()
 
+
 plt.figure(dpi=360, figsize=(6, 5.5))
 
 sn.scatterplot(
@@ -62,13 +63,36 @@ plt.hlines(
     y=txCorRacaPreta,
     xmin=0.3,
     xmax=0.55,
-    linestyles="--"
+    linestyles="--",
+    colors="dimgray",
+    label=f"Taxa Pretos: {txCorRacaPreta:.0%}"
 )
 
-plt.vlines(x=txGenFeminino, 
-           ymin=0.05, 
-           ymax=0.35, 
-           linestyles="--")
+plt.vlines(
+    x=txGenFeminino,
+    ymin=0.05,
+    ymax=0.35,
+    linestyles="--",
+    colors="lightcoral",
+    label=f"Taxa Mulheres: {txGenFeminino:.0%}"
+)
+
+# Legenda
+plt.legend(loc="lower right")
+
+# Marca d'água
+plt.text(
+    0.5, 0.9, "FernandaMoura",
+    transform=plt.gca().transAxes,
+    fontsize=32,
+    color="gray",
+    alpha=0.15,
+    ha="center",
+    va="center",
+    rotation=0,
+    zorder=0
+)
+
 
 plt.tight_layout()
 plt.show()
