@@ -164,7 +164,13 @@ tb_all AS
         SUM(CASE WHEN SG_UF = 'TO' THEN txCorPretaParda ELSE 0 END) AS txCorPretaParda_TO,
         SUM(CASE WHEN SG_UF = 'RN' THEN txCorPretaParda ELSE 0 END) AS txCorPretaParda_RN,
         SUM(CASE WHEN SG_UF = 'RR' THEN txCorPretaParda ELSE 0 END) AS txCorPretaParda_RR,
-        1.0 * SUM(totalCorPretaParda) /SUM(TotalCandidaturas) AS txCorPretaParda_BR
+        1.0 * SUM(totalCorPretaParda) /SUM(TotalCandidaturas) AS txCorPretaParda_BR,
+
+    SUM(totalFemino) AS TotalFeminino,
+        SUM(totalCorPreta) AS TotalCorPreta,
+        SUM(totalCorNaoBranca) AS TotalCorNaoBranca,
+        SUM(totalCorPretaParda) AS TotalCorPretaParda,
+        SUM(TotalCandidaturas) AS TotalCandidaturas
 
     FROM tb_group_uf
     GROUP BY 1,2 

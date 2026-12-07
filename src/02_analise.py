@@ -1,0 +1,77 @@
+#%% 
+import sqlalchemy
+import pandas as pd
+import seaborn as sn 
+import matplotlib.pyplot as plt 
+from adjustText import adjust_text
+#%%
+
+
+with open("partidos.sql", "r", encoding="utf-8") as open_file:
+    query = open_file.read()
+
+engine = sqlalchemy.create_engine("sqlite:///../data/database.db")
+
+df = pd.read_sql_query(query, engine)
+df.head()
+# %%
+txGenFeminino = df["TotalFeminino"].sum() / df["TotalCandidaturas"].sum()
+txCorRacaPreta = df["TotalCorPreta"].sum() / df["TotalCandidaturas"].sum()
+txCorRacaNaoBranca = df["TotalCorNaoBranca"].sum() / df["TotalCandidaturas"].sum()
+txCorRacaPretaParda = df["TotalCorPretaParda"].sum() / df["TotalCandidaturas"].sum()
+
+
+# %%
+# Filtrando ruídos e garantindo que não haja siglas duplicadas antes de plotar
+df_plot = df[df["TotalCandidaturas"] > 10].copy()
+
+# Recalculando a média geral com base nos partidos válidos
+txCorRacaPreta = df_plot["TotalCorPreta"].sum() / df_plot["TotalCandidaturas"].sum()
+
+plt.figure(dpi=360, figsize=(6, 5.5))
+
+sn.scatterplot(
+    data=df_plot,
+    x="txGenFeminino_BR",
+    y="txCorPreta_BR"
+)
+
+texts = []
+for i in df_plot["SG_PARTIDO"]:
+    data = df_plot[df_plot["SG_PARTIDO"] == i]
+    x = data["txGenFeminino_BR"].values[0]
+    y = data["txCorPreta_BR"].values[0]
+    texts.append(plt.text(x, y, i, fontsize=9))
+
+adjust_text(
+    texts,
+    force_points=0.0002,
+    force_text=0.4,
+    expand_points=(0.5, 0.75),
+    expand_text=(0.5, 0.75),
+    arrowprops=dict(arrowstyle="-", color="black", lw=0.2),
+    pull_threshold=1000,
+)
+
+plt.grid(True)
+plt.title("Partidos: Cor vs Genero - Eleições 2024")
+plt.xlabel("Taxa de Mulheres")
+plt.ylabel("Taxa de Pessoas Pretas")
+
+plt.hlines(
+    y=txCorRacaPreta,
+    xmin=0.3,
+    xmax=0.55,
+    linestyles="--"
+)
+
+plt.vlines(x=txGenFeminino, 
+           ymin=0.05, 
+           ymax=0.35, 
+           linestyles="--")
+
+plt.tight_layout()
+plt.show()
+
+plt.savefig("../partidos_cor_genero.png")
+# %%

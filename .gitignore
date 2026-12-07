@@ -1,2 +1,9 @@
 data/
 data/
+*.db
+*.csv
+*.pdf
+*.zip
+*.png
+*.jpeg 
+.vscode
