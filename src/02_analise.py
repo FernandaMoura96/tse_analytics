@@ -34,7 +34,10 @@ plt.figure(dpi=360, figsize=(6, 5.5))
 sn.scatterplot(
     data=df_plot,
     x="txGenFeminino_BR",
-    y="txCorPreta_BR"
+    y="txCorPreta_BR",
+    size= 'TotalCandidaturas',
+    sizes=(10,300),
+    legend= False
 )
 
 texts = []
